@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealEstate AI | Property Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">RealEstate<span>AI</span></div>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="#valuation">Valuation</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        ML Model Active
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">AI POWERED PROPERTY ANALYTICS</p>
+            <h1>Property Valuation Dashboard</h1>
+            <p class="welcome-text">
+                Estimate property prices using Machine Learning
+                and historical real estate transaction data.
+            </p>
+        </div>
+        <div class="welcome-icon">⌂</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Technology</span>
+            <h2>Random Forest</h2>
+            <p>Machine Learning Model</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Dataset</span>
+            <h2>King County</h2>
+            <p>USA Real Estate</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Data Period</span>
+            <h2>2014–2015</h2>
+            <p>Historical Transactions</p>
+        </div>
+    </section>
+
+    <section class="dashboard-grid" id="valuation">
+
+        <div class="form-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PROPERTY INFORMATION</p>
+                    <h2>Enter Property Details</h2>
+                    <p>Fill in the details to generate an estimate.</p>
+                </div>
+                <div class="heading-icon">⌂</div>
+            </div>
+
+            <form id="prediction-form">
+
+                <h3 class="form-subtitle">Basic Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Bedrooms</label>
+                        <input type="number" id="bedrooms" value="3" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Bathrooms</label>
+                        <input type="number" step="0.5" id="bathrooms" value="2" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Living Area (sqft)</label>
+                        <input type="number" id="sqft_living" value="1800" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Lot Area (sqft)</label>
+                        <input type="number" id="sqft_lot" value="5000" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Floors</label>
+                        <input type="number" step="0.5" id="floors" value="1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Waterfront (0 or 1)</label>
+                        <input type="number" id="waterfront" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>View (0–4)</label>
+                        <input type="number" id="view" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Condition (1–5)</label>
+                        <input type="number" id="condition" value="3" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Grade (1–13)</label>
+                        <input type="number" id="grade" value="7" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Above Ground Area (sqft)</label>
+                        <input type="number" id="sqft_above" value="1400" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Basement Area (sqft)</label>
+                        <input type="number" id="sqft_basement" value="400" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Year Built</label>
+                        <input type="number" id="yr_built" value="2005" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Year Renovated (0 = Never)</label>
+                        <input type="number" id="yr_renovated" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>ZIP Code</label>
+                        <input type="number" id="zipcode" value="98003" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Latitude</label>
+                        <input type="number" step="any" id="lat" value="47.3" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Longitude</label>
+                        <input type="number" step="any" id="long" value="-122.3" required>
+                    </div>
+
+                </div>
+
+                <h3 class="form-subtitle">Neighborhood Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Neighborhood Living Area (sqft)</label>
+                        <input type="number" id="sqft_living15" value="1700" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Neighborhood Lot Area (sqft)</label>
+                        <input type="number" id="sqft_lot15" value="5000" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predict-button">
+                    Predict Property Price
+                    <span>→</span>
+                </button>
+
+            </form>
+        </div>
+
+        <aside class="side-panel">
+
+            <div class="result-card">
+                <p class="eyebrow">AI PREDICTION</p>
+                <h2>Estimated Property Value</h2>
+
+                <div class="price-icon">$</div>
+
+                <div id="result" aria-live="polite">
+                    Your prediction will appear here.
+                </div>
+
+                <p class="result-note">
+                    Submit your property details to get a model prediction.
+                </p>
+            </div>
+
+            <div class="info-card" id="about">
+                <h3>About This Model</h3>
+                <p>
+                    This application uses a trained Random Forest
+                    Regression model to estimate property prices.
+                </p>
+                <ul>
+                    <li>Python & Scikit-learn</li>
+                    <li>Flask Backend API</li>
+                    <li>Historical King County Dataset</li>
+                </ul>
+            </div>
+
+            <div class="notice-card">
+                <strong>Important Information</strong>
+                <p>
+                    Estimates are based on historical 2014–2015 data.
+                    They are not current market valuations or certified appraisals.
+                </p>
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<footer>
+    RealEstateAI | Machine Learning Property Valuation Project
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
